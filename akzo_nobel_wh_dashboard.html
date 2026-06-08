@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แดชบอร์ดคลังสินค้า Akzo Nobel RM — 21 เม.ย. – 20 พ.ค. 2569</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #F5F4F0;
+    color: #1a1a18;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+
+  /* Layout */
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  .header { margin-bottom: 2rem; border-bottom: 1px solid #D3D1C7; padding-bottom: 1.25rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .header-title { font-size: 22px; font-weight: 600; color: #1a1a18; }
+  .header-sub { font-size: 13px; color: #5F5E5A; margin-top: 4px; }
+  .header-badge { font-size: 12px; background: #E1F5EE; color: #085041; padding: 4px 12px; border-radius: 999px; }
+
+  /* Metric cards */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 1.75rem; }
+  .metric { background: #fff; border: 0.5px solid #D3D1C7; border-radius: 12px; padding: 1rem 1.15rem; }
+  .metric-label { font-size: 12px; color: #5F5E5A; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+  .metric-value { font-size: 22px; font-weight: 600; color: #1a1a18; }
+  .metric-sub { font-size: 11px; color: #888780; margin-top: 2px; }
+
+  /* Section titles */
+  .section-title { font-size: 12px; font-weight: 600; color: #5F5E5A; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+  .section-divider { font-size: 16px; font-weight: 600; color: #1a1a18; margin: 2rem 0 1rem; padding-bottom: 6px; border-bottom: 1px solid #D3D1C7; }
+
+  /* Chart boxes */
+  .chart-box { background: #fff; border: 0.5px solid #D3D1C7; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.25rem; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 12px; color: #5F5E5A; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .leg-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Tables */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { font-weight: 600; font-size: 12px; color: #5F5E5A; text-align: left; padding: 7px 10px; border-bottom: 1px solid #D3D1C7; background: #F5F4F0; }
+  .data-table td { padding: 7px 10px; border-bottom: 0.5px solid #E8E6E0; color: #1a1a18; }
+  .data-table tr:last-child td { border-bottom: none; font-weight: 600; }
+  .data-table tr:hover td { background: #F5F4F0; }
+  .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+  .badge-in  { background: #E6F1FB; color: #0C447C; }
+  .badge-out { background: #FAEEDA; color: #633806; }
+  .badge-st  { background: #EAF3DE; color: #27500A; }
+  .badge-gray { background: #F1EFE8; color: #444441; }
+  .day-tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+  .weekend { background: #FAEEDA; color: #633806; }
+  .weekday { background: #E1F5EE; color: #085041; }
+
+  /* Bar mini */
+  .bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .bar-bg { flex: 1; height: 6px; background: #F1EFE8; border-radius: 3px; overflow: hidden; min-width: 60px; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+
+  /* Footer */
+  .footer { margin-top: 3rem; font-size: 12px; color: #888780; text-align: center; border-top: 0.5px solid #D3D1C7; padding-top: 1.25rem; }
+
+  @media (max-width: 680px) {
+    .chart-row { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="header-title">คลังสินค้า Raw Material — Akzo Nobel</div>
+      <div class="header-sub">Yusen Logistics (Thailand) Co., Ltd. · รอบบิล 21 เม.ย. – 20 พ.ค. 2569</div>
+    </div>
+    <span class="header-badge">SMU Billing Report</span>
+  </div>
+
+  <!-- ===== SECTION 1: OVERVIEW ===== -->
+  <div class="section-divider">ภาพรวมประจำเดือน</div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">📦 สต็อกปลายงวด</div>
+      <div class="metric-value">34,014</div>
+      <div class="metric-sub">หน่วย (QTY)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">🟦 พาเลทปลายงวด</div>
+      <div class="metric-value">2,368</div>
+      <div class="metric-sub">pallets</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">📈 รับเข้าทั้งหมด</div>
+      <div class="metric-value">18,808</div>
+      <div class="metric-sub">1,371 pallets</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">📉 จ่ายออกทั้งหมด</div>
+      <div class="metric-value">15,261</div>
+      <div class="metric-sub">1,011 pallets</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">🧾 ค่าบริการรวม</div>
+      <div class="metric-value" style="font-size:19px;">746,027</div>
+      <div class="metric-sub">บาท / เดือน</div>
+    </div>
+  </div>
+
+  <!-- Stock movement chart -->
+  <div class="chart-box">
+    <div class="section-title">สต็อกรายวัน (QTY คงเหลือ) และการเคลื่อนไหว</div>
+    <div class="legend">
+      <span><span class="leg-sq" style="background:#378ADD"></span>สต็อกคงเหลือ (แกนขวา)</span>
+      <span><span class="leg-sq" style="background:#639922"></span>รับเข้า</span>
+      <span><span class="leg-sq" style="background:#D85A30"></span>จ่ายออก</span>
+    </div>
+    <div style="position:relative;width:100%;height:280px;">
+      <canvas id="stockChart" role="img" aria-label="กราฟสต็อกและการเคลื่อนไหวรายวัน">Stock and movement 21 Apr – 20 May 2026.</canvas>
+    </div>
+  </div>
+
+  <!-- Cost breakdown row -->
+  <div class="chart-row">
+    <div class="chart-box">
+      <div class="section-title">สัดส่วนค่าบริการ</div>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#1D9E75"></span>จัดเก็บ 69%</span>
+        <span><span class="leg-sq" style="background:#378ADD"></span>รับเข้า 15%</span>
+        <span><span class="leg-sq" style="background:#BA7517"></span>จ่ายออก 14%</span>
+        <span><span class="leg-sq" style="background:#888780"></span>อื่นๆ 2%</span>
+      </div>
+      <div style="position:relative;width:100%;height:220px;">
+        <canvas id="pieChart" role="img" aria-label="สัดส่วนค่าบริการแยกหมวด">Cost breakdown donut chart.</canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="section-title">สรุปค่าใช้จ่ายตามหมวด</div>
+      <table class="data-table">
+        <thead><tr><th>หมวด</th><th>รายการ</th><th class="num">บาท</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-in">รับเข้า</span></td><td>Single SKU (1,371 plt)</td><td class="num">115,575</td></tr>
+          <tr><td><span class="badge badge-st">จัดเก็บ</span></td><td>Storage (2,237 plt avg)</td><td class="num">513,368</td></tr>
+          <tr><td><span class="badge badge-out">จ่ายออก</span></td><td>Full pallet (1,011 plt)</td><td class="num">85,227</td></tr>
+          <tr><td><span class="badge badge-out">จ่ายออก</span></td><td>Loading (1,011 plt)</td><td class="num">22,677</td></tr>
+          <tr><td><span class="badge badge-gray">Admin</span></td><td>Administration (112 DO)</td><td class="num">7,380</td></tr>
+          <tr><td><span class="badge badge-gray">OT</span></td><td>Overtime (4 hr)</td><td class="num">1,800</td></tr>
+          <tr><td colspan="2"><strong>รวมทั้งสิ้น</strong></td><td class="num"><strong>746,027</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: DAILY STORAGE ===== -->
+  <div class="section-divider">ค่าจัดเก็บสินค้ารายวัน</div>
+  <p style="font-size:13px;color:#5F5E5A;margin-bottom:1.25rem;">อัตรา 229.51 บาท/พาเลท/เดือน · คำนวณจากยอดพาเลทคงเหลือสิ้นวัน ÷ 30 วัน</p>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">ค่าเฉลี่ยต่อวัน</div>
+      <div class="metric-value">17,056</div>
+      <div class="metric-sub">บาท/วัน</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">วันต่ำสุด</div>
+      <div class="metric-value">15,217</div>
+      <div class="metric-sub">21 เม.ย. (1,989 plt)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">วันสูงสุด</div>
+      <div class="metric-value">18,521</div>
+      <div class="metric-sub">19 พ.ค. (2,421 plt)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">ค่าจัดเก็บรวม</div>
+      <div class="metric-value">513,368</div>
+      <div class="metric-sub">บาท (avg 2,237 plt)</div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="section-title">แนวโน้มค่าจัดเก็บรายวัน</div>
+    <div style="position:relative;width:100%;height:240px;">
+      <canvas id="storageChart" role="img" aria-label="กราฟค่าจัดเก็บรายวัน">Daily storage cost chart.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="section-title">ตารางค่าจัดเก็บรายวัน</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>วัน</th>
+          <th>วันที่</th>
+          <th class="num">พาเลทคงเหลือ</th>
+          <th class="num">ค่าจัดเก็บ (บาท)</th>
+          <th style="min-width:130px;">สัดส่วน</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    สร้างโดย Claude · Anthropic · ข้อมูลจาก WH-AKZO_NOBEL_RM_21_APR_-_20_MAY_2026.xlsx
+  </div>
+</div>
+
+<script>
+const stockLabels = ['21/4','22/4','23/4','24/4','25/4','26/4','27/4','28/4','29/4','30/4','1/5','2/5','3/5','4/5','5/5','6/5','7/5','8/5','9/5','10/5','11/5','12/5','13/5','14/5','15/5','16/5','17/5','18/5','19/5','20/5'];
+const balance  = [30545,32902,31948,31506,31506,31506,30684,30676,30665,31946,31946,31714,31714,31714,31566,33123,33908,33251,33355,33355,32928,32692,33353,32821,32462,32004,32004,35152,34642,34014];
+const inQty    = [401,2949,21,44,0,0,58,582,552,1796,0,390,0,0,758,2793,1476,0,159,0,125,678,926,14,776,8,0,3716,56,530];
+const outQty   = [323,592,975,486,0,0,880,590,563,515,0,622,0,0,906,1236,691,657,55,0,552,914,265,546,1135,466,0,568,566,1158];
+
+const gridColor = 'rgba(0,0,0,0.07)';
+const tickColor = '#5F5E5A';
+
+// Stock movement chart
+new Chart(document.getElementById('stockChart'), {
+  type: 'bar',
+  data: {
+    labels: stockLabels,
+    datasets: [
+      { type: 'line', label: 'สต็อกคงเหลือ', data: balance, borderColor: '#378ADD', backgroundColor: 'transparent', pointRadius: 2, borderWidth: 2, tension: 0.3, yAxisID: 'y1' },
+      { label: 'รับเข้า', data: inQty, backgroundColor: '#639922', yAxisID: 'y', borderRadius: 2 },
+      { label: 'จ่ายออก', data: outQty, backgroundColor: '#D85A30', yAxisID: 'y', borderRadius: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: tickColor, font: { size: 10 }, maxRotation: 45, autoSkip: true, maxTicksLimit: 15 }, grid: { color: gridColor } },
+      y: { position: 'left', ticks: { color: tickColor, font: { size: 11 } }, grid: { color: gridColor }, title: { display: true, text: 'QTY เคลื่อนไหว', color: tickColor, font: { size: 11 } } },
+      y1: { position: 'right', ticks: { color: '#378ADD', font: { size: 11 } }, grid: { display: false }, title: { display: true, text: 'สต็อกคงเหลือ', color: '#378ADD', font: { size: 11 } } }
+    }
+  }
+});
+
+// Donut chart
+new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['จัดเก็บ','รับเข้า','จ่ายออก','อื่นๆ'],
+    datasets: [{ data: [513368,115575,107904,9180], backgroundColor: ['#1D9E75','#378ADD','#BA7517','#888780'], borderWidth: 3, borderColor: '#fff' }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ฿' + ctx.parsed.toLocaleString() } } },
+    cutout: '60%'
+  }
+});
+
+// Daily storage data
+const daily = [
+  {d:'21 เม.ย.',plt:1989,cost:15217,wd:'จ'},
+  {d:'22 เม.ย.',plt:2092,cost:16004,wd:'อ'},
+  {d:'23 เม.ย.',plt:2042,cost:15622,wd:'พ'},
+  {d:'24 เม.ย.',plt:2048,cost:15668,wd:'พฤ'},
+  {d:'25 เม.ย.',plt:2048,cost:15668,wd:'ศ'},
+  {d:'26 เม.ย.',plt:2048,cost:15668,wd:'ส',wk:true},
+  {d:'27 เม.ย.',plt:2048,cost:15668,wd:'อา',wk:true},
+  {d:'28 เม.ย.',plt:2025,cost:15492,wd:'จ'},
+  {d:'29 เม.ย.',plt:2094,cost:16020,wd:'อ'},
+  {d:'30 เม.ย.',plt:2081,cost:15920,wd:'พ'},
+  {d:'1 พ.ค.',plt:2162,cost:16540,wd:'พฤ'},
+  {d:'2 พ.ค.',plt:2162,cost:16540,wd:'ศ'},
+  {d:'3 พ.ค.',plt:2206,cost:16877,wd:'ส',wk:true},
+  {d:'4 พ.ค.',plt:2206,cost:16877,wd:'อา',wk:true},
+  {d:'5 พ.ค.',plt:2206,cost:16877,wd:'จ'},
+  {d:'6 พ.ค.',plt:2230,cost:17060,wd:'อ'},
+  {d:'7 พ.ค.',plt:2370,cost:18131,wd:'พ'},
+  {d:'8 พ.ค.',plt:2403,cost:18384,wd:'พฤ'},
+  {d:'9 พ.ค.',plt:2379,cost:18200,wd:'ศ'},
+  {d:'10 พ.ค.',plt:2384,cost:18238,wd:'ส',wk:true},
+  {d:'11 พ.ค.',plt:2384,cost:18238,wd:'อา',wk:true},
+  {d:'12 พ.ค.',plt:2345,cost:17940,wd:'จ'},
+  {d:'13 พ.ค.',plt:2319,cost:17741,wd:'อ'},
+  {d:'14 พ.ค.',plt:2356,cost:18024,wd:'พ'},
+  {d:'15 พ.ค.',plt:2320,cost:17749,wd:'พฤ'},
+  {d:'16 พ.ค.',plt:2360,cost:18055,wd:'ศ'},
+  {d:'17 พ.ค.',plt:2320,cost:17749,wd:'ส',wk:true},
+  {d:'18 พ.ค.',plt:2320,cost:17749,wd:'อา',wk:true},
+  {d:'19 พ.ค.',plt:2421,cost:18521,wd:'จ'},
+  {d:'20 พ.ค.',plt:2416,cost:18483,wd:'อ'},
+  {d:'21 พ.ค.',plt:2368,cost:18116,wd:'พ'}
+];
+
+const avg = Math.round(daily.reduce((s,r)=>s+r.cost,0)/daily.length);
+const maxC = Math.max(...daily.map(r=>r.cost));
+const minC = Math.min(...daily.map(r=>r.cost));
+
+// Storage trend chart
+new Chart(document.getElementById('storageChart'), {
+  type: 'bar',
+  data: {
+    labels: daily.map(r=>r.d),
+    datasets: [{
+      label: 'ค่าจัดเก็บ (บาท)',
+      data: daily.map(r=>r.cost),
+      backgroundColor: daily.map(r => r.cost > avg*1.03 ? '#D85A30' : r.cost > avg ? '#BA7517' : '#1D9E75'),
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ฿' + ctx.parsed.y.toLocaleString() } } },
+    scales: {
+      x: { ticks: { color: tickColor, font: { size: 10 }, maxRotation: 45, autoSkip: true, maxTicksLimit: 16 }, grid: { color: gridColor } },
+      y: { ticks: { color: tickColor, font: { size: 11 }, callback: v => '฿' + (v/1000).toFixed(0) + 'K' }, grid: { color: gridColor }, min: 14000 }
+    }
+  }
+});
+
+// Build table
+const tbody = document.getElementById('tableBody');
+daily.forEach(r => {
+  const pct = Math.round((r.cost - minC) / (maxC - minC) * 100);
+  const fillColor = r.cost > avg*1.03 ? '#D85A30' : r.cost > avg ? '#BA7517' : '#1D9E75';
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><span class="day-tag ${r.wk?'weekend':'weekday'}">${r.wd}</span></td>
+    <td>${r.d}</td>
+    <td class="num">${r.plt.toLocaleString()}</td>
+    <td class="num">${r.cost.toLocaleString()}</td>
+    <td>
+      <div class="bar-wrap">
+        <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${fillColor}"></div></div>
+        <span style="font-size:11px;color:#888780;min-width:32px">${pct}%</span>
+      </div>
+    </td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>

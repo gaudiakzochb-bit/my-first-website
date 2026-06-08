@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แดชบอร์ดบิลขนส่ง Akzo Nobel RM — 21 เม.ย. – 20 พ.ค. 2569</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #F2F0EB;
+    color: #1a1a18;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Page */
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* Header */
+  .header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid #C8C6BC; }
+  .header-left {}
+  .header-title { font-size: 22px; font-weight: 700; color: #1a1a18; }
+  .header-sub { font-size: 13px; color: #5F5E5A; margin-top: 4px; }
+  .header-badge { font-size: 12px; padding: 5px 14px; border-radius: 999px; background: #185FA5; color: #fff; font-weight: 500; white-space: nowrap; }
+
+  /* Section */
+  .section-divider { font-size: 15px; font-weight: 700; color: #1a1a18; margin: 2.25rem 0 1rem; padding-bottom: 6px; border-bottom: 1.5px solid #C8C6BC; display: flex; align-items: center; gap: 8px; }
+  .section-divider span { font-size: 16px; }
+  .section-title { font-size: 11px; font-weight: 700; color: #888780; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+
+  /* KPI cards */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .metric { background: #fff; border: 0.5px solid #C8C6BC; border-radius: 12px; padding: 1rem 1.15rem; }
+  .metric-icon { font-size: 18px; margin-bottom: 6px; }
+  .metric-label { font-size: 12px; color: #5F5E5A; margin-bottom: 3px; }
+  .metric-value { font-size: 22px; font-weight: 700; color: #1a1a18; letter-spacing: -0.5px; }
+  .metric-sub { font-size: 11px; color: #888780; margin-top: 3px; }
+  .metric.accent { border-left: 3px solid #185FA5; }
+
+  /* Chart boxes */
+  .chart-box { background: #fff; border: 0.5px solid #C8C6BC; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 1.25rem; }
+  .chart-row-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 1.25rem; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; font-size: 12px; color: #5F5E5A; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .leg-sq { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Tables */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { font-weight: 600; font-size: 11px; color: #5F5E5A; text-align: left; padding: 7px 10px; border-bottom: 1px solid #D3D1C7; background: #F2F0EB; text-transform: uppercase; letter-spacing: 0.04em; }
+  .data-table td { padding: 7px 10px; border-bottom: 0.5px solid #E4E2DC; color: #1a1a18; }
+  .data-table tr:last-child td { border-bottom: none; font-weight: 700; background: #F9F8F5; }
+  .data-table tr:not(:last-child):hover td { background: #F2F0EB; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Badges */
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+  .b-blue  { background: #E6F1FB; color: #0C447C; }
+  .b-amber { background: #FAEEDA; color: #633806; }
+  .b-green { background: #EAF3DE; color: #27500A; }
+  .b-gray  { background: #F1EFE8; color: #444441; }
+  .b-teal  { background: #E1F5EE; color: #085041; }
+
+  /* Mini bar */
+  .bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .bar-bg { flex: 1; height: 6px; background: #EAE8E2; border-radius: 3px; overflow: hidden; min-width: 50px; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+
+  /* Day tag */
+  .day-tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 600; }
+  .wk-end { background: #FAEEDA; color: #633806; }
+  .wk-day { background: #E1F5EE; color: #085041; }
+
+  /* Info note */
+  .info-note { font-size: 12px; color: #5F5E5A; background: #E6F1FB; border-left: 3px solid #185FA5; padding: 8px 12px; border-radius: 0 8px 8px 0; margin-bottom: 1.25rem; }
+
+  /* Footer */
+  .footer { margin-top: 3rem; font-size: 12px; color: #888780; text-align: center; border-top: 0.5px solid #C8C6BC; padding-top: 1.25rem; }
+
+  @media (max-width: 680px) {
+    .chart-row, .chart-row-3 { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-title">บิลค่าขนส่ง Raw Material — Akzo Nobel</div>
+      <div class="header-sub">Yusen Logistics (Thailand) Co., Ltd. · รอบบิล 21 เม.ย. – 20 พ.ค. 2569 · Inbound Special Trip</div>
+    </div>
+    <span class="header-badge">Transport Billing Report</span>
+  </div>
+
+  <!-- ===== SECTION 1: OVERVIEW ===== -->
+  <div class="section-divider"><span>📊</span> ภาพรวมการขนส่ง</div>
+
+  <div class="metrics">
+    <div class="metric accent">
+      <div class="metric-icon">🧾</div>
+      <div class="metric-label">ค่าขนส่งรวม</div>
+      <div class="metric-value">323,393</div>
+      <div class="metric-sub">บาท / เดือน</div>
+    </div>
+    <div class="metric">
+      <div class="metric-icon">🚛</div>
+      <div class="metric-label">จำนวนเที่ยว</div>
+      <div class="metric-value">93</div>
+      <div class="metric-sub">trips (SMU: RM)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-icon">📦</div>
+      <div class="metric-label">พาเลทที่ขนส่ง</div>
+      <div class="metric-value">1,159</div>
+      <div class="metric-sub">pallets รวม</div>
+    </div>
+    <div class="metric">
+      <div class="metric-icon">📍</div>
+      <div class="metric-label">ปลายทาง</div>
+      <div class="metric-value">2</div>
+      <div class="metric-sub">ระยอง / ศรีราชา</div>
+    </div>
+    <div class="metric">
+      <div class="metric-icon">⛽</div>
+      <div class="metric-label">ค่า FSC รวม</div>
+      <div class="metric-value">18,289</div>
+      <div class="metric-sub">บาท (FSC 6%)</div>
+    </div>
+  </div>
+
+  <div class="info-note">
+    เที่ยวทั้งหมด 93 เที่ยวเป็น Special Inbound Trip (SP) — ขนส่งวัตถุดิบจาก Yusen DG Warehouse (20230) ไปยัง Akzo Nobel Rayong (ระยอง) และ Sriracha (ศรีราชา ชลบุรี) ส่วนใหญ่ใช้รถ 10 ล้อ (97%)
+  </div>
+
+  <!-- Daily cost chart + breakdown row -->
+  <div class="chart-row-3">
+    <div class="chart-box">
+      <div class="section-title">ค่าขนส่งและจำนวนเที่ยวรายวัน</div>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#185FA5"></span>ค่าขนส่ง (บาท)</span>
+        <span><span class="leg-sq" style="background:#639922"></span>จำนวนเที่ยว</span>
+      </div>
+      <div style="position:relative;width:100%;height:260px;">
+        <canvas id="dailyChart" role="img" aria-label="ค่าขนส่งและจำนวนเที่ยวรายวัน">Daily transport cost and trips chart.</canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="section-title">สัดส่วนค่าขนส่ง</div>
+      <div class="legend">
+        <span><span class="leg-sq" style="background:#185FA5"></span>Base 94.3%</span>
+        <span><span class="leg-sq" style="background:#BA7517"></span>FSC 5.7%</span>
+        <span><span class="leg-sq" style="background:#888780"></span>Special 1.1%</span>
+      </div>
+      <div style="position:relative;width:100%;height:180px;">
+        <canvas id="pieChart" role="img" aria-label="สัดส่วนค่าขนส่งตามประเภท">Cost breakdown donut chart.</canvas>
+      </div>
+      <div style="margin-top:12px; font-size:12px;">
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #E4E2DC;"><span style="color:#5F5E5A;">Base rate</span><span style="font-weight:600;">304,819 ฿</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #E4E2DC;"><span style="color:#5F5E5A;">Fuel Surcharge (FSC)</span><span style="font-weight:600;">18,289 ฿</span></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid #E4E2DC;"><span style="color:#5F5E5A;">Special charge</span><span style="font-weight:600;">3,600 ฿</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;"><span style="font-weight:700;">รวม</span><span style="font-weight:700;color:#185FA5;">323,393 ฿</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Truck type + destination -->
+  <div class="chart-row">
+    <div class="chart-box">
+      <div class="section-title">แยกตามประเภทรถ</div>
+      <div style="position:relative;width:100%;height:180px;">
+        <canvas id="truckChart" role="img" aria-label="จำนวนเที่ยวแยกตามประเภทรถ">Trips by truck type chart.</canvas>
+      </div>
+      <div style="margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>ประเภทรถ</th><th class="num">เที่ยว</th><th class="num">ค่าขนส่ง (฿)</th><th class="num">%</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-blue">10W (10 ล้อ)</span></td><td class="num">90</td><td class="num">316,625</td><td class="num">97.9%</td></tr>
+            <tr><td><span class="badge b-amber">4W (4 ล้อ)</span></td><td class="num">2</td><td class="num">4,326</td><td class="num">1.3%</td></tr>
+            <tr><td><span class="badge b-gray">6W (6 ล้อ)</span></td><td class="num">1</td><td class="num">2,441</td><td class="num">0.8%</td></tr>
+            <tr><td>รวม</td><td class="num">93</td><td class="num">323,393</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="section-title">แยกตามปลายทาง</div>
+      <div style="position:relative;width:100%;height:180px;">
+        <canvas id="destChart" role="img" aria-label="จำนวนเที่ยวแยกตามปลายทาง">Trips by destination chart.</canvas>
+      </div>
+      <div style="margin-top:12px;">
+        <table class="data-table">
+          <thead><tr><th>ปลายทาง</th><th class="num">เที่ยว</th><th class="num">ค่าขนส่ง (฿)</th><th class="num">%</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-teal">ระยอง (20110)</span></td><td class="num">87</td><td class="num">301,557</td><td class="num">93.3%</td></tr>
+            <tr><td><span class="badge b-amber">ศรีราชา ชลบุรี</span></td><td class="num">6</td><td class="num">21,837</td><td class="num">6.7%</td></tr>
+            <tr><td>รวม</td><td class="num">93</td><td class="num">323,393</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: DAILY TABLE ===== -->
+  <div class="section-divider"><span>📅</span> ตารางสรุปรายวัน</div>
+
+  <div class="chart-box">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>วัน</th>
+          <th>วันที่</th>
+          <th class="num">เที่ยว</th>
+          <th class="num">พาเลท</th>
+          <th class="num">ค่าขนส่ง (฿)</th>
+          <th class="num">เฉลี่ย/เที่ยว (฿)</th>
+          <th style="min-width:120px;">สัดส่วน</th>
+        </tr>
+      </thead>
+      <tbody id="dailyTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== SECTION 3: COST PER PALLET ===== -->
+  <div class="section-divider"><span>💡</span> ต้นทุนต่อพาเลท</div>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="metric-label">ต้นทุนเฉลี่ย / พาเลท</div>
+      <div class="metric-value">279</div>
+      <div class="metric-sub">บาท/พาเลท (รวม FSC)</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">ต้นทุนเฉลี่ย / เที่ยว</div>
+      <div class="metric-value">3,477</div>
+      <div class="metric-sub">บาท/เที่ยว</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">เที่ยวเฉลี่ย / วัน</div>
+      <div class="metric-value">4.0</div>
+      <div class="metric-sub">เที่ยว/วันทำการ</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">พาเลทเฉลี่ย / เที่ยว</div>
+      <div class="metric-value">12.5</div>
+      <div class="metric-sub">พาเลท/เที่ยว</div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="section-title">ต้นทุนค่าขนส่งต่อวันทำการ</div>
+    <div style="position:relative;width:100%;height:200px;">
+      <canvas id="costPerDayChart" role="img" aria-label="ต้นทุนค่าขนส่งต่อวัน">Cost per active day chart.</canvas>
+    </div>
+  </div>
+
+  <div class="footer">
+    สร้างโดย Claude · Anthropic · ข้อมูลจาก Billing_of_Akzo_Nobel__21_APRIL_-_20_MAY_2026__RM_.xlsx
+  </div>
+</div>
+
+<script>
+/* ---- DATA ---- */
+const daily = [
+  {d:'21 เม.ย.',dt:'2026-04-21',trips:3,pallets:36,total:9943.86,wd:'จ'},
+  {d:'22 เม.ย.',dt:'2026-04-22',trips:3,pallets:36,total:9943.86,wd:'อ'},
+  {d:'23 เม.ย.',dt:'2026-04-23',trips:4,pallets:36,total:15060.90,wd:'พ'},
+  {d:'24 เม.ย.',dt:'2026-04-24',trips:3,pallets:36,total:9943.86,wd:'พฤ'},
+  {d:'27 เม.ย.',dt:'2026-04-27',trips:4,pallets:48,total:15060.90,wd:'จ'},
+  {d:'28 เม.ย.',dt:'2026-04-28',trips:7,pallets:96,total:30407.19,wd:'อ'},
+  {d:'29 เม.ย.',dt:'2026-04-29',trips:3,pallets:36,total:9943.86,wd:'พ'},
+  {d:'30 เม.ย.',dt:'2026-04-30',trips:3,pallets:36,total:9943.86,wd:'พฤ'},
+  {d:'2 พ.ค.',dt:'2026-05-02',trips:8,pallets:156,total:33871.76,wd:'ส',wk:true},
+  {d:'5 พ.ค.',dt:'2026-05-05',trips:3,pallets:36,total:9943.86,wd:'จ'},
+  {d:'6 พ.ค.',dt:'2026-05-06',trips:4,pallets:48,total:13258.48,wd:'อ'},
+  {d:'7 พ.ค.',dt:'2026-05-07',trips:5,pallets:49,total:16211.64,wd:'พ'},
+  {d:'8 พ.ค.',dt:'2026-05-08',trips:3,pallets:36,total:9943.86,wd:'พฤ'},
+  {d:'9 พ.ค.',dt:'2026-05-09',trips:3,pallets:36,total:9943.86,wd:'ศ'},
+  {d:'11 พ.ค.',dt:'2026-05-11',trips:5,pallets:60,total:16573.10,wd:'อา',wk:true},
+  {d:'12 พ.ค.',dt:'2026-05-12',trips:4,pallets:48,total:13258.48,wd:'จ'},
+  {d:'13 พ.ค.',dt:'2026-05-13',trips:3,pallets:36,total:8286.55,wd:'อ'},
+  {d:'14 พ.ค.',dt:'2026-05-14',trips:3,pallets:36,total:9943.86,wd:'พ'},
+  {d:'15 พ.ค.',dt:'2026-05-15',trips:4,pallets:48,total:13258.48,wd:'พฤ'},
+  {d:'16 พ.ค.',dt:'2026-05-16',trips:4,pallets:48,total:13258.48,wd:'ศ'},
+  {d:'18 พ.ค.',dt:'2026-05-18',trips:4,pallets:48,total:13258.48,wd:'จ'},
+  {d:'19 พ.ค.',dt:'2026-05-19',trips:6,pallets:54,total:17073.10,wd:'อ'},
+  {d:'20 พ.ค.',dt:'2026-05-20',trips:4,pallets:60,total:15060.90,wd:'พ'}
+];
+
+const gc = 'rgba(0,0,0,0.07)';
+const tc = '#5F5E5A';
+const maxTotal = Math.max(...daily.map(r=>r.total));
+
+/* ---- DAILY BAR+LINE CHART ---- */
+new Chart(document.getElementById('dailyChart'), {
+  data: {
+    labels: daily.map(r=>r.d),
+    datasets: [
+      {
+        type:'bar', label:'ค่าขนส่ง (฿)', data: daily.map(r=>r.total),
+        backgroundColor: daily.map(r => r.total > 25000 ? '#D85A30' : r.total > 14000 ? '#185FA5' : '#9FE1CB'),
+        borderRadius: 4, yAxisID:'y'
+      },
+      {
+        type:'line', label:'เที่ยว', data: daily.map(r=>r.trips),
+        borderColor:'#639922', backgroundColor:'transparent', pointRadius:3,
+        borderWidth:2, tension:0.3, yAxisID:'y1'
+      }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>{
+      if(ctx.datasetIndex===0) return ' ฿'+ctx.parsed.y.toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+      return ' '+ctx.parsed.y+' เที่ยว';
+    }}}},
+    scales:{
+      x:{ticks:{color:tc,font:{size:10},maxRotation:45},grid:{color:gc}},
+      y:{position:'left',ticks:{color:tc,font:{size:11},callback:v=>'฿'+(v/1000).toFixed(0)+'K'},grid:{color:gc}},
+      y1:{position:'right',ticks:{color:'#639922',font:{size:11}},grid:{display:false},title:{display:true,text:'เที่ยว',color:'#639922',font:{size:11}}}
+    }
+  }
+});
+
+/* ---- DONUT ---- */
+new Chart(document.getElementById('pieChart'), {
+  type:'doughnut',
+  data:{
+    labels:['Base rate','Fuel Surcharge','Special charge'],
+    datasets:[{data:[304819,18289,3600],backgroundColor:['#185FA5','#BA7517','#888780'],borderWidth:3,borderColor:'#fff'}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' ฿'+ctx.parsed.toLocaleString()}}},cutout:'62%'}
+});
+
+/* ---- TRUCK TYPE ---- */
+new Chart(document.getElementById('truckChart'), {
+  type:'bar',
+  data:{
+    labels:['10W (10 ล้อ)','4W (4 ล้อ)','6W (6 ล้อ)'],
+    datasets:[
+      {label:'เที่ยว',data:[90,2,1],backgroundColor:['#185FA5','#BA7517','#888780'],borderRadius:6}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.x+' เที่ยว'}}},
+    scales:{
+      x:{ticks:{color:tc,font:{size:11}},grid:{color:gc}},
+      y:{ticks:{color:tc,font:{size:11}},grid:{display:false}}
+    }
+  }
+});
+
+/* ---- DESTINATION ---- */
+new Chart(document.getElementById('destChart'), {
+  type:'bar',
+  data:{
+    labels:['ระยอง (20110)','ศรีราชา ชลบุรี'],
+    datasets:[
+      {label:'เที่ยว',data:[87,6],backgroundColor:['#1D9E75','#BA7517'],borderRadius:6}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,indexAxis:'y',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.parsed.x+' เที่ยว'}}},
+    scales:{
+      x:{ticks:{color:tc,font:{size:11}},grid:{color:gc}},
+      y:{ticks:{color:tc,font:{size:11}},grid:{display:false}}
+    }
+  }
+});
+
+/* ---- COST PER DAY LINE ---- */
+new Chart(document.getElementById('costPerDayChart'), {
+  type:'line',
+  data:{
+    labels: daily.map(r=>r.d),
+    datasets:[{
+      label:'ค่าขนส่ง (฿)',data:daily.map(r=>r.total),
+      borderColor:'#185FA5',backgroundColor:'rgba(24,95,165,0.08)',
+      fill:true,pointRadius:4,pointBackgroundColor:daily.map(r=>r.total>25000?'#D85A30':'#185FA5'),
+      borderWidth:2,tension:0.3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' ฿'+ctx.parsed.y.toLocaleString(undefined,{maximumFractionDigits:0})}}},
+    scales:{
+      x:{ticks:{color:tc,font:{size:10},maxRotation:45},grid:{color:gc}},
+      y:{ticks:{color:tc,font:{size:11},callback:v=>'฿'+(v/1000).toFixed(0)+'K'},grid:{color:gc},min:5000}
+    }
+  }
+});
+
+/* ---- DAILY TABLE ---- */
+const tbody = document.getElementById('dailyTableBody');
+const grandTotal = daily.reduce((s,r)=>s+r.total,0);
+daily.forEach(r=>{
+  const pct = Math.round(r.total/maxTotal*100);
+  const color = r.total>25000?'#D85A30':r.total>14000?'#185FA5':'#1D9E75';
+  const avg = Math.round(r.total/r.trips);
+  const tr = document.createElement('tr');
+  tr.innerHTML=`
+    <td><span class="day-tag ${r.wk?'wk-end':'wk-day'}">${r.wd}</span></td>
+    <td>${r.d}</td>
+    <td class="num">${r.trips}</td>
+    <td class="num">${r.pallets}</td>
+    <td class="num">${r.total.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+    <td class="num">${avg.toLocaleString()}</td>
+    <td><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div><span style="font-size:11px;color:#888780;min-width:32px">${pct}%</span></div></td>`;
+  tbody.appendChild(tr);
+});
+const totalRow = document.createElement('tr');
+totalRow.innerHTML=`<td colspan="2">รวมทั้งสิ้น</td><td class="num">93</td><td class="num">1,159</td><td class="num">323,393.19</td><td class="num">3,477</td><td></td>`;
+tbody.appendChild(totalRow);
+</script>
+</body>
+</html>
